@@ -1,0 +1,65 @@
+{
+  "affects": "",
+  "created": "2026-07-31",
+  "priority": "P0",
+  "related": [],
+  "requires": [],
+  "rfc": "0002",
+  "status": "implemented",
+  "tags": [
+    "engineering",
+    "contracts",
+    "workspace",
+    "agent",
+    "frontend"
+  ],
+  "tasks": [
+    {
+      "depends_on": [],
+      "id": "T1",
+      "ref": null,
+      "status": "implemented",
+      "title": "建立 pnpm workspace、应用骨架和共享工程约定"
+    },
+    {
+      "depends_on": [
+        "T1"
+      ],
+      "id": "T2",
+      "ref": null,
+      "status": "implemented",
+      "title": "冻结共享 contracts、错误码、事件和 Agent action schema"
+    },
+    {
+      "depends_on": [
+        "T1"
+      ],
+      "id": "T3",
+      "ref": null,
+      "status": "implemented",
+      "title": "建立 SQLite migration/seed 入口与 demo reset 边界"
+    },
+    {
+      "depends_on": [
+        "T1"
+      ],
+      "id": "T4",
+      "ref": null,
+      "status": "implemented",
+      "title": "提供 mock API/provider 与三条工作线可独立编译测试入口"
+    },
+    {
+      "depends_on": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "id": "T5",
+      "ref": null,
+      "status": "implemented",
+      "title": "补齐环境变量、README 运行命令和基础 CI"
+    }
+  ],
+  "title": "工程基线与共享契约",
+  "updated": "2026-07-31"
+}

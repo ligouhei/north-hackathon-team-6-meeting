@@ -5,7 +5,7 @@
   "related": [],
   "requires": [],
   "rfc": "0001",
-  "status": "draft",
+  "status": "implementing",
   "tags": [
     "architecture",
     "product",
@@ -18,7 +18,7 @@
       "depends_on": [],
       "id": "T1",
       "ref": null,
-      "status": "pending",
+      "status": "in-progress",
       "title": "RFC-0002：工程基线与共享契约"
     },
     {
