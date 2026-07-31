@@ -17,7 +17,7 @@
 
 | RFC | 标题 | 状态 | 优先级 |
 | --- | --- | --- | --- |
-| [RFC-0001](./0001-agentic-meeting-platform.md) | Agent 驱动的本地会务系统总体架构 | draft | P0 |
+| [RFC-0001](./0001-agentic-meeting-platform.md) | Agent 驱动的本地会务系统总体架构 | accepted | P0 |
 
 ## 编号与协作规则
 
