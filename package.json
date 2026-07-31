@@ -11,7 +11,10 @@
     "start": "corepack pnpm --filter @hui-xu/web start",
     "test": "corepack pnpm -r run test",
     "test:domain": "corepack pnpm --filter @hui-xu/domain test",
-    "typecheck": "corepack pnpm -r run typecheck"
+    "typecheck": "corepack pnpm -r run typecheck",
+    "dev:web": "corepack pnpm --filter @hui-xu/web dev",
+    "build:web": "corepack pnpm --filter @hui-xu/web build",
+    "test:e2e:web": "corepack pnpm --filter @hui-xu/web test:e2e"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
