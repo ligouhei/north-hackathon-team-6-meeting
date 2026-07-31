@@ -18,7 +18,7 @@
       "depends_on": [],
       "id": "T1",
       "ref": null,
-      "status": "in-progress",
+      "status": "implemented",
       "title": "RFC-0002：工程基线与共享契约"
     },
     {
