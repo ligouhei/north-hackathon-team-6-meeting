@@ -1,0 +1,74 @@
+{
+  "affects": "apps/web, packages/contracts, packages/domain, packages/db, packages/agent, packages/ui, tests/e2e",
+  "created": "2026-07-31",
+  "priority": "P0",
+  "related": [],
+  "requires": [],
+  "rfc": "0001",
+  "status": "draft",
+  "tags": [
+    "architecture",
+    "product",
+    "agent",
+    "meeting",
+    "frontend"
+  ],
+  "tasks": [
+    {
+      "depends_on": [],
+      "id": "T1",
+      "ref": null,
+      "status": "pending",
+      "title": "RFC-0002：工程基线与共享契约"
+    },
+    {
+      "depends_on": [
+        "T1"
+      ],
+      "id": "T2",
+      "ref": null,
+      "status": "pending",
+      "title": "RFC-0003：空间、规则与预约领域引擎"
+    },
+    {
+      "depends_on": [
+        "T1"
+      ],
+      "id": "T3",
+      "ref": null,
+      "status": "pending",
+      "title": "RFC-0004：Nex-N2-Pro Agent Runtime 与工具协议"
+    },
+    {
+      "depends_on": [
+        "T1"
+      ],
+      "id": "T4",
+      "ref": null,
+      "status": "pending",
+      "title": "RFC-0005：高级产品界面与空间可视化"
+    },
+    {
+      "depends_on": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "id": "T5",
+      "ref": null,
+      "status": "pending",
+      "title": "RFC-0006：全链路集成与挑战场景"
+    },
+    {
+      "depends_on": [
+        "T5"
+      ],
+      "id": "T6",
+      "ref": null,
+      "status": "pending",
+      "title": "RFC-0007：质量、演示与冻结交付"
+    }
+  ],
+  "title": "Agent 驱动的本地会务系统总体架构",
+  "updated": "2026-07-31"
+}
