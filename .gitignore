@@ -1,1 +1,27 @@
 docs/rfcs/meta/.rfc.lock
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.next/
+out/
+.turbo/
+
+# Test coverage
+coverage/
+
+# Local state and databases
+.env
+.env.local
+*.db
+*.sqlite
+*.log
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/
+
