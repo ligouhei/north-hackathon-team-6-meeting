@@ -5,9 +5,13 @@
   "type": "module",
   "packageManager": "pnpm@9.15.0",
   "scripts": {
-    "test": "pnpm -r run test",
-    "test:domain": "pnpm --filter @hui-xu/domain test",
-    "typecheck": "pnpm -r run typecheck"
+    "build": "corepack pnpm -r run build",
+    "dev": "corepack pnpm --filter @hui-xu/web dev",
+    "lint": "corepack pnpm -r run lint",
+    "start": "corepack pnpm --filter @hui-xu/web start",
+    "test": "corepack pnpm -r run test",
+    "test:domain": "corepack pnpm --filter @hui-xu/domain test",
+    "typecheck": "corepack pnpm -r run typecheck"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
