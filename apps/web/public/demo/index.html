@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="会序：纯静态 HTML/CSS/JS 会务空间预约演示版" />
+  <title>会序 · 本地会务演示</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#workbench" aria-label="会序工作台">
+        <span class="brand-mark">会</span>
+        <span>
+          <strong>会序</strong>
+          <small>Hui Xu Demo</small>
+        </span>
+      </a>
+
+      <nav class="nav-list" aria-label="页面导航">
+        <button class="nav-item active" data-view="workbench" type="button">
+          <span class="nav-icon">▦</span>
+          <span>工作台</span>
+        </button>
+        <button class="nav-item" data-view="schedule" type="button">
+          <span class="nav-icon">◷</span>
+          <span>日程</span>
+        </button>
+        <button class="nav-item" data-view="spaces" type="button">
+          <span class="nav-icon">□</span>
+          <span>空间</span>
+        </button>
+        <button class="nav-item" data-view="rules" type="button">
+          <span class="nav-icon">⌁</span>
+          <span>规则</span>
+        </button>
+        <button class="nav-item" data-view="mine" type="button">
+          <span class="nav-icon">人</span>
+          <span>我的</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer" id="adminNav">
+        <button class="nav-item admin-only" data-view="admin" type="button">
+          <span class="nav-icon">⚙</span>
+          <span>管理</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel">今天</p>
+          <h1 id="pageTitle">工作台</h1>
+        </div>
+        <div class="top-actions">
+          <label class="role-switch" for="roleSwitch">
+            <span>演示身份</span>
+            <select id="roleSwitch">
+              <option value="member">成员</option>
+              <option value="admin">管理员</option>
+            </select>
+          </label>
+          <button class="icon-button" id="resetButton" type="button" title="一键重置演示数据">重置</button>
+          <button class="agent-fab" id="agentFab" type="button" title="打开 Agent">Agent</button>
+        </div>
+      </header>
+
+      <section id="workbench" class="view active" aria-labelledby="pageTitle">
+        <div class="status-strip" aria-label="房间状态概览">
+          <div class="status-card available">
+            <span class="status-value" id="statusAvailable">0</span>
+            <span class="status-label">当前可用</span>
+          </div>
+          <div class="status-card occupied">
+            <span class="status-value" id="statusOccupied">0</span>
+            <span class="status-label">使用中</span>
+          </div>
+          <div class="status-card upcoming">
+            <span class="status-value" id="statusUpcoming">0</span>
+            <span class="status-label">即将开始</span>
+          </div>
+          <div class="status-card disabled">
+            <span class="status-value" id="statusDisabled">0</span>
+            <span class="status-label">已禁用</span>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <section class="panel timeline-panel">
+            <div class="panel-header">
+              <div>
+                <h2>今日空间泳道</h2>
+                <p>点击空时段可预约；点击预约可查看详情或取消。</p>
+              </div>
+              <div class="segmented" role="tablist" aria-label="视图切换">
+                <button class="segment active" data-day-view="today" type="button">今天</button>
+                <button class="segment" data-day-view="tomorrow" type="button">明天</button>
+                <button class="segment" data-day-view="week" type="button">本周</button>
+              </div>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </section>
+
+          <section class="panel agent-panel" id="agentPanel">
+            <div class="panel-header">
+              <div>
+                <h2>Agent 工作区</h2>
+                <p>自然语言查询、预约、配置与纠错的简化演示。</p>
+              </div>
+              <button class="text-button" id="collapseAgent" type="button">收起</button>
+            </div>
+            <div class="agent-messages" id="agentMessages" aria-live="polite"></div>
+            <form class="agent-form" id="agentForm">
+              <div class="llm-config">
+                <label>
+                  NorthGate API Key
+                  <input id="llmApiKey" type="password" placeholder="粘贴 API Key 后保存，仅保存在本机浏览器" autocomplete="off" />
+                </label>
+                <div class="llm-config-actions">
+                  <button class="text-button" id="saveLlmKey" type="button">保存</button>
+                  <button class="text-button" id="clearLlmKey" type="button">清除</button>
+                  <span class="llm-status" id="llmStatus">未配置，使用本地解析</span>
+                </div>
+              </div>
+              <textarea id="agentInput" rows="3" placeholder="例如：下周二 10:00-11:00 找一间小会议室"></textarea>
+              <div class="agent-form-actions">
+                <button class="text-button" id="sampleButton" type="button">填入示例</button>
+                <button class="primary-button" type="submit">发送</button>
+              </div>
+            </form>
+            <div class="proposal-box hidden" id="proposalBox">
+              <h3>待确认操作</h3>
+              <p id="proposalSummary"></p>
+              <ul id="proposalDetails"></ul>
+              <div class="proposal-actions">
+                <button class="text-button" id="proposalReject" type="button">返回修改</button>
+                <button class="primary-button" id="proposalConfirm" type="button">确认</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="schedule" class="view" aria-labelledby="pageTitle">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>日程</h2>
+              <p>日、周和可用时段矩阵共享同一份本地状态。</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="日程视图">
+              <button class="segment active" data-schedule-view="day" type="button">日</button>
+              <button class="segment" data-schedule-view="week" type="button">周</button>
+              <button class="segment" data-schedule-view="matrix" type="button">可用矩阵</button>
+            </div>
+          </div>
+          <div class="schedule-toolbar">
+            <label>
+              日期
+              <input type="date" id="scheduleDate" />
+            </label>
+            <label>
+              房间
+              <select id="scheduleRoomFilter">
+                <option value="all">全部空间</option>
+              </select>
+            </label>
+          </div>
+          <div id="scheduleContent"></div>
+        </div>
+      </section>
+
+      <section id="spaces" class="view" aria-labelledby="pageTitle">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>空间</h2>
+              <p>列表、详情、平面图和规则状态同源刷新。</p>
+            </div>
+            <button class="primary-button admin-only" id="openRoomForm" type="button">新增/修改房间</button>
+          </div>
+          <div class="space-toolbar">
+            <label>
+              容量至少
+              <input type="number" id="spaceCapacityFilter" min="1" max="80" value="1" />
+            </label>
+            <label>
+              设备
+              <select id="spaceEquipmentFilter">
+                <option value="all">全部设备</option>
+                <option value="视频会议">视频会议</option>
+                <option value="电视">电视</option>
+                <option value="白板">白板</option>
+                <option value="投影">投影</option>
+                <option value="音响">音响</option>
+              </select>
+            </label>
+          </div>
+          <div class="space-layout">
+            <div class="space-list" id="spaceList"></div>
+            <div class="map-panel" id="floorMap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rules" class="view" aria-labelledby="pageTitle">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>规则与管理</h2>
+              <p>保护规则不可编辑；动态规则会立即影响日历、空间详情和平面图。</p>
+            </div>
+            <button class="primary-button admin-only" id="openRuleForm" type="button">新增动态规则</button>
+          </div>
+          <div class="rules-grid">
+            <div>
+              <h3>保护规则</h3>
+              <div class="rule-list" id="protectedRules"></div>
+            </div>
+            <div>
+              <h3>动态规则</h3>
+              <div class="rule-list" id="dynamicRules"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mine" class="view" aria-labelledby="pageTitle">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>我的预约与候补</h2>
+              <p>成员可取消自己的预约；管理员可处理候补、审批和签到。</p>
+            </div>
+          </div>
+          <div class="mine-grid">
+            <div>
+              <h3>我的预约</h3>
+              <div class="booking-list" id="mineBookings"></div>
+            </div>
+            <div>
+              <h3>我的候补</h3>
+              <div class="booking-list" id="mineWaitlists"></div>
+            </div>
+            <div class="admin-only">
+              <h3>审批箱</h3>
+              <div class="booking-list" id="applications"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin" class="view admin-only" aria-labelledby="pageTitle">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>管理</h2>
+              <p>结构化管理入口：动态规则、强制调整、策略、审计。</p>
+            </div>
+          </div>
+          <div class="admin-grid">
+            <section class="subpanel">
+              <h3>强制调整</h3>
+              <p>演示危险确认：列出会被取消或移动的预约。</p>
+              <button class="danger-button" id="openAdjustment" type="button">打开强制调整预览</button>
+              <div class="adjustment-preview hidden" id="adjustmentPreview">
+                <ul id="adjustmentItems"></ul>
+                <button class="danger-button" id="confirmAdjustment" type="button">确认强制调整</button>
+              </div>
+            </section>
+            <section class="subpanel">
+              <h3>审计时间线</h3>
+              <div class="audit-list" id="auditList"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
+  <section class="sheet" id="bookingSheet" aria-modal="true" role="dialog" aria-labelledby="sheetTitle">
+    <button class="sheet-close" id="closeSheet" type="button" aria-label="关闭">×</button>
+    <h2 id="sheetTitle">预约</h2>
+    <form id="bookingForm" class="sheet-form">
+      <input type="hidden" id="bookingId" />
+      <label>
+        空间
+        <select id="bookingRoom"></select>
+      </label>
+      <label>
+        日期
+        <input type="date" id="bookingDate" required />
+      </label>
+      <label>
+        开始
+        <input type="time" id="bookingStart" value="10:00" required />
+      </label>
+      <label>
+        结束
+        <input type="time" id="bookingEnd" value="11:00" required />
+      </label>
+      <label>
+        标题
+        <input type="text" id="bookingTitle" value="项目讨论" required />
+      </label>
+      <label>
+        人数
+        <input type="number" id="bookingAttendees" min="1" value="4" required />
+      </label>
+      <label>
+        目的
+        <input type="text" id="bookingPurpose" value="项目沟通" />
+      </label>
+      <div class="form-note" id="bookingPreview"></div>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">确认预约</button>
+        <button class="text-button" id="joinWaitlistButton" type="button">加入候补</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="sheet" id="roomSheet" aria-modal="true" role="dialog" aria-labelledby="roomSheetTitle">
+    <button class="sheet-close close-room" type="button" aria-label="关闭">×</button>
+    <h2 id="roomSheetTitle">空间详情</h2>
+    <div id="roomDetail"></div>
+  </section>
+
+  <section class="sheet" id="ruleSheet" aria-modal="true" role="dialog" aria-labelledby="ruleSheetTitle">
+    <button class="sheet-close close-rule" type="button" aria-label="关闭">×</button>
+    <h2 id="ruleSheetTitle">动态规则</h2>
+    <form id="ruleForm" class="sheet-form">
+      <input type="hidden" id="ruleId" />
+      <label>
+        目标空间
+        <select id="ruleRoom" required></select>
+      </label>
+      <label>
+        类型
+        <select id="ruleKind" required>
+          <option value="maintenance">维护</option>
+          <option value="event">内部活动</option>
+          <option value="temporary_closure">临时停用</option>
+          <option value="custom">自定义</option>
+        </select>
+      </label>
+      <label>
+        日期
+        <input type="date" id="ruleDate" required />
+      </label>
+      <label>
+        开始
+        <input type="time" id="ruleStart" value="00:00" required />
+      </label>
+      <label>
+        结束
+        <input type="time" id="ruleEnd" value="23:59" required />
+      </label>
+      <label>
+        原因
+        <input type="text" id="ruleReason" value="临时维修" required />
+      </label>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">保存规则</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="sheet" id="roomFormSheet" aria-modal="true" role="dialog" aria-labelledby="roomFormSheetTitle">
+    <button class="sheet-close close-room-sheet" type="button" aria-label="关闭">×</button>
+    <h2 id="roomFormSheetTitle">空间</h2>
+    <form id="roomForm" class="sheet-form">
+      <input type="hidden" id="roomId" />
+      <label>
+        名称
+        <input type="text" id="roomName" required />
+      </label>
+      <label>
+        类型
+        <select id="roomType" required>
+          <option value="small">小会议室</option>
+          <option value="standard">标准会议室</option>
+          <option value="multipurpose">多功能空间</option>
+          <option value="special">特殊会议室</option>
+        </select>
+      </label>
+      <label>
+        位置
+        <input type="text" id="roomLocation" required />
+      </label>
+      <label>
+        容量
+        <input type="number" id="roomCapacity" min="1" required />
+      </label>
+      <label>
+        设备（逗号分隔）
+        <input type="text" id="roomEquipment" placeholder="电视, 视频会议, 白板" />
+      </label>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">保存空间</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
